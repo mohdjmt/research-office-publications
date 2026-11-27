@@ -5,86 +5,126 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Publications Register</title>
 <meta name="description" content="Journal articles by Mediclinic Middle East authors, checked against PubMed, Europe PMC, Crossref and OpenAlex.">
-<meta name="theme-color" content="#1240e0">
+<meta name="theme-color" content="#003f72">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Publications">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/Metropolis-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* VOICE: clinical and exact, a research office's published register
-   IDEA: an engineering datasheet crossed with a journal's index: ruled panels, exact figures
-   PICTURE: each hospital's output for the chosen month as bars, beside the latest checks
-   COLOUR and TYPE: cobalt strip, white, black, pale cobalt zones; Space Grotesk for figures and titles, Inter for text
-   LAYOUT: title strip, figures row, bars + checks, then tabs: register, not counted, how it works */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e8ebf4);--mute:light-dark(#566074,#9aa4ba);--zone:light-dark(#eef2ff,#121831);--line:light-dark(#d6dcef,#27314f);--co:#1240e0;--co2:light-dark(#1240e0,#86a2ff);--ok:light-dark(#0b7a3e,#62d69c);--warn:light-dark(#9a5300,#ffba66);--bad:light-dark(#b3261e,#ff8c82)}
+/* Mediclinic Middle East web style (taken from mediclinic.ae): Metropolis type,
+   navy #003F72 for headings and actions, sky blues #82D7FF / #B4E7FF / #D9F5FF for
+   surfaces, bright blue #0094D4 as highlight, pill buttons, soft gradient cards. No logo. */
+@font-face{font-family:Metropolis;src:url(fonts/Metropolis-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Metropolis;src:url(fonts/Metropolis-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Metropolis;src:url(fonts/Metropolis-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Metropolis;src:url(fonts/Metropolis-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--navy:#003f72;--navy2:#00558f;--blue:#0094d4;--sky:#82d7ff;--sky2:#b4e7ff;--ice:#d9f5ff;--ice2:#eef9ff;--ink:#303030;--mute:#5f6b76;--line:#e3ebf2;--surf:#f5f5f5;--ok:#1f7a4d;--okbg:#e3f4ea;--warn:#8a5a00;--warnbg:#fff1d6;--bad:#b3261e;--badbg:#fde8e6;--r:16px}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.fig-n{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.01em}
-a{color:var(--co2)}
-.strip{background:var(--co);color:#fff;padding:22px max(5vw,16px) 26px;padding-top:max(22px,env(safe-area-inset-top))}
-.strip h1{margin:0;font-size:clamp(28px,4.2vw,44px);line-height:1.05;text-wrap:balance;max-width:24ch}
-.strip p{margin:10px 0 0;font-size:17px;max-width:70ch;color:#dfe6ff}
-.install{margin-top:16px;background:#fff;color:var(--co);border:1px solid #fff;font-weight:600}.install:hover{background:#e6ecff}
-.imsg{font-size:14px;color:#dfe6ff;margin:8px 0 0}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
-.fig1{padding:18px 16px 16px;border-right:1px solid var(--line)}.fig1:last-child{border-right:0}
-.fig-n{font-size:clamp(28px,4vw,40px);line-height:1}.fig-l{font-size:13px;color:var(--mute);margin-top:6px}
-.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;padding:26px 0;border-bottom:1px solid var(--line)}
-.panel h2{font-size:20px;margin:0 0 4px}.panel .sub{font-size:13px;color:var(--mute);margin:0 0 14px}
-.bars{display:grid;gap:10px}.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 2.4em;gap:10px;align-items:center;font-size:14px}
-.bar .t{height:22px;background:var(--zone);position:relative}.bar .t i{position:absolute;inset:0 auto 0 0;background:var(--co2)}
-.bar b{font-family:"Space Grotesk";text-align:right}
-.pipe{border:1px solid var(--line)}
-.stage{display:grid;grid-template-columns:14px minmax(0,1fr);gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}.stage:last-child{border-bottom:0}
-.dot{width:12px;height:12px;border-radius:50%;margin-top:6px;background:var(--line)}
-.dot.ok{background:var(--ok)}.dot.failed{background:var(--bad)}.dot.running{background:var(--co2)}.dot.skipped,.dot.partial{background:var(--warn)}
-.stage h3{margin:0;font-size:15px}.stage .w{font-size:13px;color:var(--mute)}.stage .s{font-size:14px;margin-top:2px}
-nav.tabs{display:flex;gap:4px;flex-wrap:wrap;padding:14px 0 0;border-bottom:2px solid var(--ink)}
-nav.tabs a{padding:10px 14px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
-nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
-.cnt{font-size:12px;background:var(--zone);color:var(--ink);padding:1px 7px;border-radius:10px}
-section.view{padding:20px 0 56px}section.view[hidden]{display:none}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px}
-label.f{display:grid;gap:4px;font-size:13px;color:var(--mute)}
-select,input,button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:9px 10px;min-height:44px}
-button{cursor:pointer;background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:500;padding:9px 16px}
-button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-:focus-visible{outline:3px solid var(--co2);outline-offset:2px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:left;font-weight:600;font-size:12.5px;color:var(--mute);border-bottom:1px solid var(--ink);padding:8px}
-td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}
-tr.row{cursor:pointer}tr.row:hover td{background:var(--zone)}
-td.d{white-space:nowrap;font-variant-numeric:tabular-nums}
-.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;white-space:nowrap;background:var(--zone)}
-.pill.verified{color:var(--ok)}.pill.pending_review{color:var(--co2)}.pill.flagged{color:var(--bad)}
-.detail td{background:var(--zone);padding:16px}
-.kv{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:6px 16px;font-size:14px}
-.kv dt{color:var(--mute)}.kv dd{margin:0;overflow-wrap:anywhere}
-.card{border:1px solid var(--line);padding:14px 16px;margin-bottom:10px}
-.meta{font-size:13px;color:var(--mute)}.note{font-size:14px;color:var(--mute)}.msg{font-size:14px;margin-top:8px}
-.empty{padding:28px;border:1px dashed var(--line);color:var(--mute);text-align:center}
-.rules{padding-left:20px}.rules li{margin-bottom:6px}
-.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
-footer{border-top:1px solid var(--line);padding:18px 0 28px;font-size:13px;color:var(--mute)}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.6 Metropolis,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{color:var(--navy);font-weight:500;line-height:1.2;margin:0}
+a{color:var(--navy);text-decoration-color:var(--sky);text-underline-offset:3px}a:hover{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+/* top bar */
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.topbar .wrap{display:flex;align-items:center;gap:14px;min-height:64px}
+.brand{display:flex;flex-direction:column;line-height:1.15;margin-right:auto}
+.brand b{font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--navy)}
+.brand span{font-size:12.5px;color:var(--mute)}
+.btn{font:inherit;font-weight:600;font-size:14px;border-radius:1000px;padding:10px 20px;min-height:44px;border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn-sky{background:var(--sky);color:var(--navy)}.btn-sky:hover{background:var(--sky2);color:var(--navy)}
+.btn-line{background:#fff;color:var(--navy);border-color:var(--navy)}.btn-line:hover{background:var(--ice2);color:var(--navy)}
+/* hero */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 62%,#0a6aa8 100%);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-12vw;top:-30%;width:52vw;height:160%;background:radial-gradient(closest-side,rgba(130,215,255,.28),rgba(130,215,255,0));pointer-events:none}
+.hero .wrap{position:relative;z-index:1;padding-top:44px;padding-bottom:96px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--sky)}
+.hero h1{color:#fff;font-weight:700;text-transform:uppercase;font-size:clamp(30px,5vw,52px);line-height:1.05;letter-spacing:-.005em;margin:12px 0 0;max-width:18ch;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--sky)}
+.hero p{margin:14px 0 0;font-size:17px;max-width:62ch;color:#e4f4ff}
+.imsg{font-size:14px;color:#e4f4ff;margin:10px 0 0}.imsg:empty{display:none}
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:-64px;position:relative;z-index:2}
+.fig1{background:linear-gradient(180deg,var(--ice) 0%,var(--sky2) 100%);border-radius:var(--r);padding:20px 20px 18px;box-shadow:0 10px 30px -18px rgba(0,63,114,.55)}
+.fig1:first-child{background:#fff;border:1px solid var(--line)}
+.fig-n{font-size:clamp(32px,4vw,44px);font-weight:600;color:var(--navy);line-height:1;font-variant-numeric:tabular-nums}
+.fig-l{font-size:14px;color:var(--navy);margin-top:8px;font-weight:500}
+/* overview */
+.over{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;padding:36px 0 8px}
+.panel{border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 20px;background:#fff}
+.panel h2{font-size:22px}.panel .sub{font-size:14px;color:var(--mute);margin:4px 0 18px}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 2.2em;gap:12px;align-items:center;font-size:14.5px}
+.bar .t{height:12px;background:var(--ice);border-radius:1000px;position:relative;overflow:hidden}
+.bar .t i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--navy),var(--blue));border-radius:1000px}
+.bar b{text-align:right;color:var(--navy);font-weight:600;font-variant-numeric:tabular-nums}
+.stage{display:grid;grid-template-columns:12px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}.stage:last-child{border-bottom:0;padding-bottom:0}.stage:first-child{padding-top:0}
+.dot{width:12px;height:12px;border-radius:50%;margin-top:5px;background:#cfd9e2}
+.dot.ok{background:var(--ok)}.dot.failed{background:var(--bad)}.dot.running{background:var(--blue)}.dot.skipped,.dot.partial{background:#f7a300}
+.stage h3{font-size:16px;font-weight:600}.stage .w{font-size:13.5px;color:var(--mute)}.stage .s{font-size:14px;margin-top:3px}
+/* tabs */
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:30px 0 6px}
+nav.tabs a{padding:10px 18px;border-radius:1000px;text-decoration:none;color:var(--navy);background:var(--surf);font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+nav.tabs a:hover{background:var(--ice)}
+nav.tabs a[aria-current=page]{background:var(--navy);color:#fff}
+.cnt{font-size:12px;background:#fff;color:var(--navy);padding:1px 8px;border-radius:1000px;font-weight:600}
+nav.tabs a[aria-current=page] .cnt{background:var(--sky);color:var(--navy)}
+section.view{padding:18px 0 64px}section.view[hidden]{display:none}
+section.view>h2{font-size:26px}
+/* filters */
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:18px;padding:16px;background:var(--ice2);border-radius:var(--r)}
+label.f{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--navy)}
+select,input{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid #c9d6e2;border-radius:12px;padding:9px 12px;min-height:44px}
+select:hover,input:hover{border-color:var(--navy)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+/* tables */
+.tablebox{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);background:var(--ice2);border-bottom:1px solid var(--line);padding:12px 12px}
+td{border-bottom:1px solid var(--line);padding:14px 12px;vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tr.row{cursor:pointer;transition:background .15s}tr.row:hover td{background:#f7fbfe}
+tr.row[aria-expanded=true] td{background:var(--ice2)}
+td.d{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute)}
+td a{font-weight:600;text-decoration:none}td a:hover{text-decoration:underline}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 11px;border-radius:1000px;white-space:nowrap;background:var(--ice);color:var(--navy)}
+.pill.verified{background:var(--okbg);color:var(--ok)}.pill.flagged{background:var(--warnbg);color:var(--warn)}
+.detail td{background:var(--ice2);padding:20px}
+.kv{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr);gap:8px 20px;font-size:14px}
+.kv dt{color:var(--navy);font-weight:600}.kv dd{margin:0;overflow-wrap:anywhere}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.meta{font-size:13px;color:var(--mute);margin-top:2px}.note{font-size:14px;color:var(--mute)}
+.empty{padding:28px;border:1px dashed #c9d6e2;border-radius:12px;color:var(--mute);text-align:center}
+.rules{padding-left:20px}.rules li{margin-bottom:8px}.rules li::marker{color:var(--blue)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
+#method p{max-width:72ch}#method h3{font-size:18px}
+footer{background:var(--navy);color:#d6ecfb;margin-top:8px}
+footer .wrap{padding-top:26px;padding-bottom:calc(30px + env(safe-area-inset-bottom));font-size:14px;display:grid;gap:6px}
+footer b{color:#fff;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:12.5px}
+footer a{color:var(--sky)}
 .scroll{overflow-x:auto}
-@media(max-width:900px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}
-.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack tr.detail td{padding:14px 12px}.stack tr.detail td::before{display:none}}
-@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig1:nth-child(2){border-right:0}.fig1:nth-child(-n+2){border-bottom:1px solid var(--line)}.bar{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2em}.kv{grid-template-columns:minmax(0,1fr)}.kv dt{margin-top:6px}table{font-size:13px}}
-@media(prefers-reduced-motion:no-preference){.bar .t i{transition:width .5s ease}}
+@media(max-width:900px){.over,.grid2{grid-template-columns:minmax(0,1fr)}
+.tablebox{border:0;border-radius:0;overflow:visible}
+.stack thead{display:none}.stack tr{display:grid;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;background:#fff}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;background:none!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--navy);font-weight:600;font-size:13px}.stack td:empty{display:none}.stack tr.detail{background:var(--ice2)}.stack tr.detail td{padding:6px 0}.stack tr.detail td::before{display:none}.stack tr.row[aria-expanded=true]{border-color:var(--navy);border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:0}}
+@media(max-width:700px){.figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.hero .wrap{padding-top:32px}.bar{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2em}.kv{grid-template-columns:minmax(0,1fr)}.kv dt{margin-top:8px}.brand span{display:none}.tools label.f{flex:1 1 140px}}
+@media(prefers-reduced-motion:no-preference){.bar .t i{transition:width .6s ease}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="strip"><div class="wrap" style="padding:0">
-  <h1>Mediclinic Middle East publications register</h1>
-  <p id="finding">Loading the register…</p>
-  <button type="button" id="installBtn" class="install" hidden>Install as app</button>
-  <p class="imsg" id="installMsg" role="status"></p>
+<header class="topbar"><div class="wrap">
+  <div class="brand"><b>Research Office</b><span>Mediclinic Middle East</span></div>
+  <button type="button" id="installBtn" class="btn btn-sky" hidden>Install app</button>
 </div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">Mediclinic Middle East · Research</div>
+  <h1>Publications <em>register</em></h1>
+  <p id="finding">Loading the register…</p>
+  <p class="imsg" id="installMsg" role="status"></p>
+</div></section>
 
 <main class="wrap">
   <div class="figs">
@@ -94,7 +134,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 28px;font-size:13px;color
     <div class="fig1"><div class="fig-n" id="f4">–</div><div class="fig-l">Papers in the register</div></div>
   </div>
 
-  <div class="hero">
+  <div class="over">
     <div class="panel">
       <h2 id="barsTitle">Papers by hospital</h2>
       <p class="sub">A paper with authors at two hospitals counts for both.</p>
@@ -103,11 +143,11 @@ footer{border-top:1px solid var(--line);padding:18px 0 28px;font-size:13px;color
     <div class="panel">
       <h2>Latest checks</h2>
       <p class="sub">The register updates itself on a schedule. Times are Dubai time.</p>
-      <div class="pipe" id="pipe"></div>
+      <div id="pipe"></div>
     </div>
   </div>
 
-  <nav class="tabs scroll" aria-label="Sections">
+  <nav class="tabs" aria-label="Sections">
     <a href="#register">Register <span class="cnt" id="c-register">0</span></a>
     <a href="#excluded">Not counted <span class="cnt" id="c-excluded">0</span></a>
     <a href="#method">How it works</a>
@@ -119,9 +159,9 @@ footer{border-top:1px solid var(--line);padding:18px 0 28px;font-size:13px;color
       <label class="f">Hospital<select id="fFac"><option value="">All hospitals</option></select></label>
       <label class="f">Status<select id="fStatus"><option value="">Any status</option><option value="verified">Checked</option><option value="pending_review">Being checked</option><option value="flagged">Query open</option></select></label>
       <label class="f" style="flex:1 1 220px">Search<input id="fQ" type="search" placeholder="Title, author, journal"></label>
-      <button class="ghost" id="exportBtn" type="button">Download CSV</button>
+      <button class="btn btn-line" id="exportBtn" type="button">Download CSV</button>
     </div>
-    <div class="scroll"><table class="stack">
+    <div class="tablebox scroll"><table class="stack">
       <thead><tr><th>Published</th><th>Article</th><th>Journal</th><th>Mediclinic facility</th><th>Type</th><th>SJR</th><th>First / senior</th><th>Status</th></tr></thead>
       <tbody id="regBody"></tbody>
     </table></div>
@@ -131,17 +171,17 @@ footer{border-top:1px solid var(--line);padding:18px 0 28px;font-size:13px;color
   <section class="view" id="v-excluded" hidden>
     <h2>Found but not counted</h2>
     <p class="note">Items the searches found that do not belong in a month's count, with the reason.</p>
-    <div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Reason</th><th>Mediclinic</th><th>Source</th><th>Online</th></tr></thead><tbody id="exBody"></tbody></table></div>
+    <div class="tablebox scroll"><table class="stack"><thead><tr><th>Item</th><th>Reason</th><th>Mediclinic</th><th>Source</th><th>Online</th></tr></thead><tbody id="exBody"></tbody></table></div>
   </section>
 
   <section class="view" id="v-method" hidden>
     <div class="grid2">
       <div id="method"></div>
-      <div><h2>Recent checks</h2><div id="runs"></div></div>
+      <div><h2>Recent checks</h2><div id="runs" style="margin-top:14px"></div></div>
     </div>
   </section>
 </main>
-<footer><div class="wrap" id="foot">Data from PubMed, Europe PMC, Crossref, OpenAlex and SCImago.</div></footer>
+<footer><div class="wrap"><b>Research Office</b><div id="foot">Data from PubMed, Europe PMC, Crossref, OpenAlex and SCImago.</div></div></footer>
 
 <script>
 {
@@ -183,9 +223,9 @@ function renderRegister(){const rows=filtered();
   $('#regBody').innerHTML=rows.length?rows.map(p=>{const u=url(p.link);return `<tr class="row" data-id="${esc(p.id)}" tabindex="0" aria-expanded="${ui.open===p.id}"><td class="d">${esc(p.pubDate)}</td><td>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(p.title)}</a>`:esc(p.title)}<div class="meta">${esc(p.mcAuthors)}</div></td><td>${esc(p.journal)}</td><td>${esc(p.facility)}</td><td>${esc(p.type2)}</td><td>${esc(p.sjr)}</td><td>${esc(p.firstAuthor)} / ${esc(p.seniorAuthor)}</td><td><span class="pill ${esc(p.status)}">${esc(STATUS[p.status]||p.status)}</span></td></tr>${ui.open===p.id?detail(p):''}`}).join(''):'<tr><td colspan="8"><div class="empty">No entries match these filters.</div></td></tr>'}
 function renderExcluded(){const rows=[...D.excluded].sort((a,b)=>String(b.month).localeCompare(String(a.month)));
   $('#exBody').innerHTML=rows.length?rows.map(e=>{const u=url(e.link);return `<tr><td>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(e.title)}</a>`:esc(e.title)}<div class="meta">${esc(monthName(e.month))} search</div></td><td>${esc(e.reason)}</td><td>${esc(e.mcAuthors)}<div class="meta">${esc(e.facility)}</div></td><td>${esc(e.source)}<div class="meta">${esc(e.outputType)}</div></td><td class="d">${esc(e.onlineDate)}</td></tr>`}).join(''):'<tr><td colspan="5"><div class="empty">Nothing here.</div></td></tr>'}
-function renderMethod(){const m=D.method||{};const list=(t,a)=>a&&a.length?`<h3 style="margin:18px 0 6px">${esc(t)}</h3><ul class="rules">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
-  $('#method').innerHTML=`<h2>How the register works</h2><p>Every month the system searches PubMed, Europe PMC, Crossref and OpenAlex for papers with a Mediclinic Middle East author. Every week it searches the last three months again for anything indexed late. An independent reviewer checks each new or changed entry against its source, and every night the system re-checks older entries and improves its own rules.</p><p><b>Scope.</b> ${esc(m.scope)}</p><p><b>Which month a paper counts in.</b> ${esc(m.countingRule)}</p>`+list('How each column is filled',(m.columnRules||[]).map(c=>c.column+': '+c.rule))+list('What is not counted',m.exclusions)+`<p class="meta">Rules version ${esc(m.version)}, updated ${dubai(m.updatedAt)}.</p>`;
-  $('#runs').innerHTML=D.runs.length?D.runs.slice(0,25).map(r=>`<div class="card"><span class="meta">${dubai(r.startedAt)}</span><h3 style="margin:4px 0;font-size:15px">${esc(({monthly:'Monthly search',weekly:'Weekly recheck',reviewer:'Reviewer',nightly:'Nightly audit',setup:'Setup'})[r.kind]||r.kind)}: ${esc(r.status==='ok'?'done':r.status)}</h3><div class="note">${esc(r.summary)}</div></div>`).join(''):'<div class="empty">No checks yet.</div>'}
+function renderMethod(){const m=D.method||{};const list=(t,a)=>a&&a.length?`<h3 style="margin:22px 0 8px">${esc(t)}</h3><ul class="rules">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+  $('#method').innerHTML=`<h2 style="font-size:26px">How the register works</h2><p>Every month the system searches PubMed, Europe PMC, Crossref and OpenAlex for papers with a Mediclinic Middle East author. Every week it searches the last three months again for anything indexed late. An independent reviewer checks each new or changed entry against its source, and every night the system re-checks older entries and improves its own rules.</p><p><b>Scope.</b> ${esc(m.scope)}</p><p><b>Which month a paper counts in.</b> ${esc(m.countingRule)}</p>`+list('How each column is filled',(m.columnRules||[]).map(c=>c.column+': '+c.rule))+list('What is not counted',m.exclusions)+`<p class="meta">Rules version ${esc(m.version)}, updated ${dubai(m.updatedAt)}.</p>`;
+  $('#runs').innerHTML=D.runs.length?D.runs.slice(0,25).map(r=>`<div class="card"><span class="meta">${dubai(r.startedAt)}</span><h3 style="margin:4px 0;font-size:15px;font-weight:600">${esc(({monthly:'Monthly search',weekly:'Weekly recheck',reviewer:'Reviewer',nightly:'Nightly audit',setup:'Setup'})[r.kind]||r.kind)}: ${esc(r.status==='ok'?'done':r.status)}</h3><div class="note">${esc(r.summary)}</div></div>`).join(''):'<div class="empty">No checks yet.</div>'}
 function renderAll(){renderTop();renderFilters();renderRegister();renderExcluded();renderMethod()}
 
 function route(){const h=(location.hash||'#register').slice(1);const t=['register','excluded','method'].includes(h)?h:'register';document.querySelectorAll('section.view').forEach(s=>s.hidden=s.id!=='v-'+t);document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+t?'page':'false'))}
