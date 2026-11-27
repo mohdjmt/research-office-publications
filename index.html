@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Publications Register</title>
+<meta name="description" content="Journal articles by Mediclinic Middle East authors, checked against PubMed, Europe PMC, Crossref and OpenAlex.">
+<meta name="theme-color" content="#1240e0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Publications">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical and exact, a research office's published register
+   IDEA: an engineering datasheet crossed with a journal's index: ruled panels, exact figures
+   PICTURE: each hospital's output for the chosen month as bars, beside the latest checks
+   COLOUR and TYPE: cobalt strip, white, black, pale cobalt zones; Space Grotesk for figures and titles, Inter for text
+   LAYOUT: title strip, figures row, bars + checks, then tabs: register, not counted, how it works */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e8ebf4);--mute:light-dark(#566074,#9aa4ba);--zone:light-dark(#eef2ff,#121831);--line:light-dark(#d6dcef,#27314f);--co:#1240e0;--co2:light-dark(#1240e0,#86a2ff);--ok:light-dark(#0b7a3e,#62d69c);--warn:light-dark(#9a5300,#ffba66);--bad:light-dark(#b3261e,#ff8c82)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.fig-n{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.01em}
+a{color:var(--co2)}
+.strip{background:var(--co);color:#fff;padding:22px max(5vw,16px) 26px;padding-top:max(22px,env(safe-area-inset-top))}
+.strip h1{margin:0;font-size:clamp(28px,4.2vw,44px);line-height:1.05;text-wrap:balance;max-width:24ch}
+.strip p{margin:10px 0 0;font-size:17px;max-width:70ch;color:#dfe6ff}
+.install{margin-top:16px;background:#fff;color:var(--co);border:1px solid #fff;font-weight:600}.install:hover{background:#e6ecff}
+.imsg{font-size:14px;color:#dfe6ff;margin:8px 0 0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.fig1{padding:18px 16px 16px;border-right:1px solid var(--line)}.fig1:last-child{border-right:0}
+.fig-n{font-size:clamp(28px,4vw,40px);line-height:1}.fig-l{font-size:13px;color:var(--mute);margin-top:6px}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;padding:26px 0;border-bottom:1px solid var(--line)}
+.panel h2{font-size:20px;margin:0 0 4px}.panel .sub{font-size:13px;color:var(--mute);margin:0 0 14px}
+.bars{display:grid;gap:10px}.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 2.4em;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:22px;background:var(--zone);position:relative}.bar .t i{position:absolute;inset:0 auto 0 0;background:var(--co2)}
+.bar b{font-family:"Space Grotesk";text-align:right}
+.pipe{border:1px solid var(--line)}
+.stage{display:grid;grid-template-columns:14px minmax(0,1fr);gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}.stage:last-child{border-bottom:0}
+.dot{width:12px;height:12px;border-radius:50%;margin-top:6px;background:var(--line)}
+.dot.ok{background:var(--ok)}.dot.failed{background:var(--bad)}.dot.running{background:var(--co2)}.dot.skipped,.dot.partial{background:var(--warn)}
+.stage h3{margin:0;font-size:15px}.stage .w{font-size:13px;color:var(--mute)}.stage .s{font-size:14px;margin-top:2px}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap;padding:14px 0 0;border-bottom:2px solid var(--ink)}
+nav.tabs a{padding:10px 14px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.cnt{font-size:12px;background:var(--zone);color:var(--ink);padding:1px 7px;border-radius:10px}
+section.view{padding:20px 0 56px}section.view[hidden]{display:none}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px}
+label.f{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+select,input,button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:9px 10px;min-height:44px}
+button{cursor:pointer;background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:500;padding:9px 16px}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+:focus-visible{outline:3px solid var(--co2);outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;font-size:12.5px;color:var(--mute);border-bottom:1px solid var(--ink);padding:8px}
+td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}
+tr.row{cursor:pointer}tr.row:hover td{background:var(--zone)}
+td.d{white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;white-space:nowrap;background:var(--zone)}
+.pill.verified{color:var(--ok)}.pill.pending_review{color:var(--co2)}.pill.flagged{color:var(--bad)}
+.detail td{background:var(--zone);padding:16px}
+.kv{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:6px 16px;font-size:14px}
+.kv dt{color:var(--mute)}.kv dd{margin:0;overflow-wrap:anywhere}
+.card{border:1px solid var(--line);padding:14px 16px;margin-bottom:10px}
+.meta{font-size:13px;color:var(--mute)}.note{font-size:14px;color:var(--mute)}.msg{font-size:14px;margin-top:8px}
+.empty{padding:28px;border:1px dashed var(--line);color:var(--mute);text-align:center}
+.rules{padding-left:20px}.rules li{margin-bottom:6px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+footer{border-top:1px solid var(--line);padding:18px 0 28px;font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}
+@media(max-width:900px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack tr.detail td{padding:14px 12px}.stack tr.detail td::before{display:none}}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig1:nth-child(2){border-right:0}.fig1:nth-child(-n+2){border-bottom:1px solid var(--line)}.bar{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2em}.kv{grid-template-columns:minmax(0,1fr)}.kv dt{margin-top:6px}table{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.bar .t i{transition:width .5s ease}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="strip"><div class="wrap" style="padding:0">
+  <h1>Mediclinic Middle East publications register</h1>
+  <p id="finding">Loading the register…</p>
+  <button type="button" id="installBtn" class="install" hidden>Install as app</button>
+  <p class="imsg" id="installMsg" role="status"></p>
+</div></header>
+
+<main class="wrap">
+  <div class="figs">
+    <div class="fig1"><div class="fig-n" id="f1">–</div><div class="fig-l" id="f1l">Papers this month</div></div>
+    <div class="fig1"><div class="fig-n" id="f2">–</div><div class="fig-l">Checked by the reviewer</div></div>
+    <div class="fig1"><div class="fig-n" id="f3">–</div><div class="fig-l">Still being checked</div></div>
+    <div class="fig1"><div class="fig-n" id="f4">–</div><div class="fig-l">Papers in the register</div></div>
+  </div>
+
+  <div class="hero">
+    <div class="panel">
+      <h2 id="barsTitle">Papers by hospital</h2>
+      <p class="sub">A paper with authors at two hospitals counts for both.</p>
+      <div class="bars" id="bars"></div>
+    </div>
+    <div class="panel">
+      <h2>Latest checks</h2>
+      <p class="sub">The register updates itself on a schedule. Times are Dubai time.</p>
+      <div class="pipe" id="pipe"></div>
+    </div>
+  </div>
+
+  <nav class="tabs scroll" aria-label="Sections">
+    <a href="#register">Register <span class="cnt" id="c-register">0</span></a>
+    <a href="#excluded">Not counted <span class="cnt" id="c-excluded">0</span></a>
+    <a href="#method">How it works</a>
+  </nav>
+
+  <section class="view" id="v-register">
+    <div class="tools">
+      <label class="f">Month<select id="fMonth"></select></label>
+      <label class="f">Hospital<select id="fFac"><option value="">All hospitals</option></select></label>
+      <label class="f">Status<select id="fStatus"><option value="">Any status</option><option value="verified">Checked</option><option value="pending_review">Being checked</option><option value="flagged">Query open</option></select></label>
+      <label class="f" style="flex:1 1 220px">Search<input id="fQ" type="search" placeholder="Title, author, journal"></label>
+      <button class="ghost" id="exportBtn" type="button">Download CSV</button>
+    </div>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Published</th><th>Article</th><th>Journal</th><th>Mediclinic facility</th><th>Type</th><th>SJR</th><th>First / senior</th><th>Status</th></tr></thead>
+      <tbody id="regBody"></tbody>
+    </table></div>
+    <p class="note">Select a row for every detail.</p>
+  </section>
+
+  <section class="view" id="v-excluded" hidden>
+    <h2>Found but not counted</h2>
+    <p class="note">Items the searches found that do not belong in a month's count, with the reason.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Reason</th><th>Mediclinic</th><th>Source</th><th>Online</th></tr></thead><tbody id="exBody"></tbody></table></div>
+  </section>
+
+  <section class="view" id="v-method" hidden>
+    <div class="grid2">
+      <div id="method"></div>
+      <div><h2>Recent checks</h2><div id="runs"></div></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap" id="foot">Data from PubMed, Europe PMC, Crossref, OpenAlex and SCImago.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=v=>/^https:\/\//.test(String(v||''))?String(v):'';
+const FIELDS=[['title','Name of the article'],['link','Link of the article'],['mcAuthors','Name of author(s) affiliated with Mediclinic'],['journal','Name of the journal'],['facility','Mediclinic Facility'],['type1','Publication type 1'],['type2','Publication type 2'],['sjr','SJR (SCImago Journal Rank)'],['firstAuthor','MCME First Author? (Y/N)'],['seniorAuthor','MCME Senior Author? (Y/N)'],['collabUG','Collaboration - UnderGraduate? (Y/N)'],['collabAcademia','Collaboration - Academia? (Y/N)'],['collabMBRU','Collaboration - Mohamed Bin Rashid University? (Y/N)'],['collabIntl','Collaboration - International? (Y/N)'],['reportingGroup','Reporting group'],['pubDate','Publication date'],['citation','Full citation'],['pmid','PMID'],['pmcid','PMCID'],['openAccess','Open access'],['design','Study design (as stated in the paper)'],['summary','What the study did'],['affiliation','Mediclinic affiliation as printed'],['position','Author position'],['mcAuthorCount','Number of Mediclinic authors'],['countries','Countries of the authors'],['basis','Basis for the Y/N answers'],['status','Review status'],['reviewNote','Reviewer note'],['reviewedAt','Last reviewed'],['lastCheckedAt','Last checked against source']];
+const STATUS={verified:'Checked',pending_review:'Being checked',flagged:'Query open'};
+const HOSP=[['City Hospital','Mediclinic City Hospital'],['Airport Road','Mediclinic Airport Road Hospital'],['Parkview','Mediclinic Parkview Hospital'],['Welcare','Mediclinic Welcare Hospital'],['Al Noor','Mediclinic Al Noor Hospital'],['Al Ain','Mediclinic Al Ain Hospital'],['Al Jowhara','Mediclinic Al Jowhara Hospital'],['Dubai Mall','Mediclinic Dubai Mall'],['Microbiology','Mediclinic Central Microbiology Laboratory']];
+const STAGES=[['monthly','Monthly search','Finds the previous month’s papers'],['weekly','Weekly recheck','Searches the last three months again'],['reviewer','Reviewer','Checks every new or changed entry'],['nightly','Nightly audit','Re-checks entries and improves the rules']];
+let D={pubs:[],excluded:[],runs:[],method:null,schedules:{}},site={};
+const ui={month:'',fac:'',status:'',q:'',open:''};
+const monthName=m=>{if(!m)return'';const[y,mm]=m.split('-');return new Date(+y,+mm-1,1).toLocaleString('en-GB',{month:'long',year:'numeric'})};
+const dubai=t=>{if(!t)return'';const d=new Date(t);if(isNaN(d))return esc(t);return d.toLocaleString('en-GB',{timeZone:'Asia/Dubai',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})};
+const facs=p=>{const f=String(p.facility||'');const o=HOSP.filter(([k])=>f.includes(k)).map(([,n])=>n);return o.length?o:['Hospital not named in the paper']};
+const months=()=>[...new Set(D.pubs.map(p=>p.month).filter(Boolean))].sort().reverse();
+function filtered(){const q=ui.q.toLowerCase();return D.pubs.filter(p=>(!ui.month||p.month===ui.month)&&(!ui.fac||facs(p).includes(ui.fac))&&(!ui.status||p.status===ui.status)&&(!q||[p.title,p.mcAuthors,p.journal,p.citation].join(' ').toLowerCase().includes(q))).sort((a,b)=>String(b.pubDate).localeCompare(String(a.pubDate)))}
+
+function renderTop(){
+  const ms=months();if(!ui.month&&ms.length)ui.month=ms[0];
+  const inM=D.pubs.filter(p=>p.month===ui.month),ver=inM.filter(p=>p.status==='verified').length;
+  $('#f1').textContent=inM.length;$('#f1l').textContent='Papers in '+(monthName(ui.month)||'the latest month');
+  $('#f2').textContent=ver;$('#f3').textContent=inM.length-ver;$('#f4').textContent=D.pubs.length;
+  $('#finding').textContent=D.pubs.length?`${monthName(ui.month)}: ${inM.length} papers with a Mediclinic Middle East author. Updated ${dubai(D.generatedAt)}.`:'The register is empty.';
+  const counts={};inM.forEach(p=>facs(p).forEach(f=>counts[f]=(counts[f]||0)+1));
+  const rows=Object.entries(counts).sort((a,b)=>b[1]-a[1]);const max=Math.max(1,...rows.map(r=>r[1]));
+  $('#barsTitle').textContent='Papers by hospital, '+monthName(ui.month);
+  $('#bars').innerHTML=rows.length?rows.map(([f,n])=>`<div class="bar"><span>${esc(f.replace('Mediclinic ',''))}</span><span class="t"><i style="width:${(n/max*100).toFixed(1)}%"></i></span><b>${n}</b></div>`).join(''):'<div class="empty">No papers for this month yet.</div>';
+  $('#pipe').innerHTML=STAGES.map(([k,name,what])=>{const r=D.runs.find(x=>x.kind===k);const st=r?r.status:'';
+    return `<div class="stage"><span class="dot ${esc(st)}"></span><div><h3>${esc(name)}</h3><div class="w">${esc(D.schedules[k]||what)}</div><div class="s">${r?`<b>${esc(st==='ok'?'Done':st==='failed'?'Failed':st==='partial'?'Partly done':st==='skipped'?'Skipped':st)}</b> · ${dubai(r.finishedAt||r.startedAt)}`:'<span class="note">Not run yet</span>'}</div></div></div>`}).join('');
+  $('#c-register').textContent=D.pubs.length;$('#c-excluded').textContent=D.excluded.length;
+}
+function renderFilters(){
+  $('#fMonth').innerHTML='<option value="">All months</option>'+months().map(m=>`<option value="${esc(m)}"${m===ui.month?' selected':''}>${esc(monthName(m))}</option>`).join('');
+  $('#fFac').innerHTML='<option value="">All hospitals</option>'+[...new Set(D.pubs.flatMap(facs))].sort().map(f=>`<option${f===ui.fac?' selected':''}>${esc(f)}</option>`).join('');
+}
+function detail(p){return `<tr class="detail"><td colspan="8"><dl class="kv">${FIELDS.map(([k,l])=>{let v=p[k];if(k==='link'){const u=url(v);v=u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`:esc(v)}else if(k==='status')v=esc(STATUS[v]||v);else if(/At$/.test(k))v=dubai(v);else v=esc(v);return `<dt>${esc(l)}</dt><dd>${v||'<span class="note">–</span>'}</dd>`}).join('')}</dl></td></tr>`}
+function renderRegister(){const rows=filtered();
+  $('#regBody').innerHTML=rows.length?rows.map(p=>{const u=url(p.link);return `<tr class="row" data-id="${esc(p.id)}" tabindex="0" aria-expanded="${ui.open===p.id}"><td class="d">${esc(p.pubDate)}</td><td>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(p.title)}</a>`:esc(p.title)}<div class="meta">${esc(p.mcAuthors)}</div></td><td>${esc(p.journal)}</td><td>${esc(p.facility)}</td><td>${esc(p.type2)}</td><td>${esc(p.sjr)}</td><td>${esc(p.firstAuthor)} / ${esc(p.seniorAuthor)}</td><td><span class="pill ${esc(p.status)}">${esc(STATUS[p.status]||p.status)}</span></td></tr>${ui.open===p.id?detail(p):''}`}).join(''):'<tr><td colspan="8"><div class="empty">No entries match these filters.</div></td></tr>'}
+function renderExcluded(){const rows=[...D.excluded].sort((a,b)=>String(b.month).localeCompare(String(a.month)));
+  $('#exBody').innerHTML=rows.length?rows.map(e=>{const u=url(e.link);return `<tr><td>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(e.title)}</a>`:esc(e.title)}<div class="meta">${esc(monthName(e.month))} search</div></td><td>${esc(e.reason)}</td><td>${esc(e.mcAuthors)}<div class="meta">${esc(e.facility)}</div></td><td>${esc(e.source)}<div class="meta">${esc(e.outputType)}</div></td><td class="d">${esc(e.onlineDate)}</td></tr>`}).join(''):'<tr><td colspan="5"><div class="empty">Nothing here.</div></td></tr>'}
+function renderMethod(){const m=D.method||{};const list=(t,a)=>a&&a.length?`<h3 style="margin:18px 0 6px">${esc(t)}</h3><ul class="rules">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+  $('#method').innerHTML=`<h2>How the register works</h2><p>Every month the system searches PubMed, Europe PMC, Crossref and OpenAlex for papers with a Mediclinic Middle East author. Every week it searches the last three months again for anything indexed late. An independent reviewer checks each new or changed entry against its source, and every night the system re-checks older entries and improves its own rules.</p><p><b>Scope.</b> ${esc(m.scope)}</p><p><b>Which month a paper counts in.</b> ${esc(m.countingRule)}</p>`+list('How each column is filled',(m.columnRules||[]).map(c=>c.column+': '+c.rule))+list('What is not counted',m.exclusions)+`<p class="meta">Rules version ${esc(m.version)}, updated ${dubai(m.updatedAt)}.</p>`;
+  $('#runs').innerHTML=D.runs.length?D.runs.slice(0,25).map(r=>`<div class="card"><span class="meta">${dubai(r.startedAt)}</span><h3 style="margin:4px 0;font-size:15px">${esc(({monthly:'Monthly search',weekly:'Weekly recheck',reviewer:'Reviewer',nightly:'Nightly audit',setup:'Setup'})[r.kind]||r.kind)}: ${esc(r.status==='ok'?'done':r.status)}</h3><div class="note">${esc(r.summary)}</div></div>`).join(''):'<div class="empty">No checks yet.</div>'}
+function renderAll(){renderTop();renderFilters();renderRegister();renderExcluded();renderMethod()}
+
+function route(){const h=(location.hash||'#register').slice(1);const t=['register','excluded','method'].includes(h)?h:'register';document.querySelectorAll('section.view').forEach(s=>s.hidden=s.id!=='v-'+t);document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+t?'page':'false'))}
+addEventListener('hashchange',route);route();
+$('#fMonth').addEventListener('change',e=>{ui.month=e.target.value;renderTop();renderRegister()});
+$('#fFac').addEventListener('change',e=>{ui.fac=e.target.value;renderRegister()});
+$('#fStatus').addEventListener('change',e=>{ui.status=e.target.value;renderRegister()});
+$('#fQ').addEventListener('input',e=>{ui.q=e.target.value;renderRegister()});
+const toggle=id=>{ui.open=ui.open===id?'':id;renderRegister()};
+$('#regBody').addEventListener('click',e=>{if(e.target.closest('a'))return;const r=e.target.closest('tr.row');if(r)toggle(r.dataset.id)});
+$('#regBody').addEventListener('keydown',e=>{const r=e.target.closest('tr.row');if(r&&(e.key==='Enter'||e.key===' ')&&e.target===r){e.preventDefault();toggle(r.dataset.id)}});
+const csvCell=v=>{const s=String(v??'');return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+$('#exportBtn').addEventListener('click',()=>{const rows=filtered();const csv='﻿'+[FIELDS.map(f=>csvCell(f[1])).join(','),...rows.map(p=>FIELDS.map(([k])=>csvCell(k==='status'?STATUS[p[k]]||p[k]:p[k])).join(','))].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='mediclinic-publications-'+(ui.month||'all-months')+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)});
+
+// Install as an app
+let deferred=null;const ib=$('#installBtn'),im=$('#installMsg');
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone)ib.hidden=false});
+ib.addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();const r=await deferred.userChoice;deferred=null;ib.hidden=true;im.textContent=r.outcome==='accepted'?'Installed. Open “Publications” from your apps.':''});
+addEventListener('appinstalled',()=>{ib.hidden=true});
+if(!standalone&&/iphone|ipad|ipod/i.test(navigator.userAgent))im.textContent='To install on iPhone or iPad: tap Share, then “Add to Home Screen”.';
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+Promise.all([fetch('data/register.json',{cache:'no-cache'}).then(r=>r.json()),fetch('data/site.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({}))]).then(([d,s])=>{D=Object.assign(D,d);site=s||{};
+  if(site.contactEmail){$('#foot').innerHTML=`${esc(site.contactNote||'')} <a href="mailto:${esc(site.contactEmail)}">${esc(site.contactEmail)}</a>. Data from PubMed, Europe PMC, Crossref, OpenAlex and SCImago.`}
+  else if(site.contactNote){$('#foot').textContent=site.contactNote+' Data from PubMed, Europe PMC, Crossref, OpenAlex and SCImago.'}
+  renderAll()}).catch(()=>{$('#finding').textContent='The register could not be loaded. Check your connection and reload.'});
+}
+</script>
+</body>
+</html>
