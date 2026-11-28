@@ -120,7 +120,7 @@ footer a{color:var(--sky)}
 </div></header>
 
 <section class="hero"><div class="wrap">
-  <div class="eyebrow">Mediclinic Middle East · Research</div>
+  <div class="eyebrow">Mediclinic Middle East</div>
   <h1>Publications <em>register</em></h1>
   <p id="finding">Loading the register…</p>
   <p class="imsg" id="installMsg" role="status"></p>
@@ -195,6 +195,8 @@ const STAGES=[['monthly','Monthly search','Finds the previous month’s papers']
 let D={pubs:[],excluded:[],runs:[],method:null,schedules:{}},site={};
 const ui={month:'',fac:'',status:'',q:'',open:''};
 const monthName=m=>{if(!m)return'';const[y,mm]=m.split('-');return new Date(+y,+mm-1,1).toLocaleString('en-GB',{month:'long',year:'numeric'})};
+const day=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||''));return m?new Date(Date.UTC(+m[1],+m[2]-1,+m[3])).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):esc(s)};
+const RUNST={ok:'Done',failed:'Failed',partial:'Partly done',skipped:'Skipped',running:'Running'};
 const dubai=t=>{if(!t)return'';const d=new Date(t);if(isNaN(d))return esc(t);return d.toLocaleString('en-GB',{timeZone:'Asia/Dubai',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})};
 const facs=p=>{const f=String(p.facility||'');const o=HOSP.filter(([k])=>f.includes(k)).map(([,n])=>n);return o.length?o:['Hospital not named in the paper']};
 const months=()=>[...new Set(D.pubs.map(p=>p.month).filter(Boolean))].sort().reverse();
@@ -211,7 +213,7 @@ function renderTop(){
   $('#barsTitle').textContent='Papers by hospital, '+monthName(ui.month);
   $('#bars').innerHTML=rows.length?rows.map(([f,n])=>`<div class="bar"><span>${esc(f.replace('Mediclinic ',''))}</span><span class="t"><i style="width:${(n/max*100).toFixed(1)}%"></i></span><b>${n}</b></div>`).join(''):'<div class="empty">No papers for this month yet.</div>';
   $('#pipe').innerHTML=STAGES.map(([k,name,what])=>{const r=D.runs.find(x=>x.kind===k);const st=r?r.status:'';
-    return `<div class="stage"><span class="dot ${esc(st)}"></span><div><h3>${esc(name)}</h3><div class="w">${esc(D.schedules[k]||what)}</div><div class="s">${r?`<b>${esc(st==='ok'?'Done':st==='failed'?'Failed':st==='partial'?'Partly done':st==='skipped'?'Skipped':st)}</b> · ${dubai(r.finishedAt||r.startedAt)}`:'<span class="note">Not run yet</span>'}</div></div></div>`}).join('');
+    return `<div class="stage"><span class="dot ${esc(st)}"></span><div><h3>${esc(name)}</h3><div class="w">${esc(D.schedules[k]||what)}</div><div class="s">${r?`<b>${esc(RUNST[st]||st)}</b> · ${dubai(r.finishedAt||r.startedAt)}`:'<span class="note">Not run yet</span>'}</div></div></div>`}).join('');
   $('#c-register').textContent=D.pubs.length;$('#c-excluded').textContent=D.excluded.length;
 }
 function renderFilters(){
@@ -220,12 +222,12 @@ function renderFilters(){
 }
 function detail(p){return `<tr class="detail"><td colspan="8"><dl class="kv">${FIELDS.map(([k,l])=>{let v=p[k];if(k==='link'){const u=url(v);v=u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`:esc(v)}else if(k==='status')v=esc(STATUS[v]||v);else if(/At$/.test(k))v=dubai(v);else v=esc(v);return `<dt>${esc(l)}</dt><dd>${v||'<span class="note">–</span>'}</dd>`}).join('')}</dl></td></tr>`}
 function renderRegister(){const rows=filtered();
-  $('#regBody').innerHTML=rows.length?rows.map(p=>{const u=url(p.link);return `<tr class="row" data-id="${esc(p.id)}" tabindex="0" aria-expanded="${ui.open===p.id}"><td class="d">${esc(p.pubDate)}</td><td>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(p.title)}</a>`:esc(p.title)}<div class="meta">${esc(p.mcAuthors)}</div></td><td>${esc(p.journal)}</td><td>${esc(p.facility)}</td><td>${esc(p.type2)}</td><td>${esc(p.sjr)}</td><td>${esc(p.firstAuthor)} / ${esc(p.seniorAuthor)}</td><td><span class="pill ${esc(p.status)}">${esc(STATUS[p.status]||p.status)}</span></td></tr>${ui.open===p.id?detail(p):''}`}).join(''):'<tr><td colspan="8"><div class="empty">No entries match these filters.</div></td></tr>'}
+  $('#regBody').innerHTML=rows.length?rows.map(p=>{const u=url(p.link);return `<tr class="row" data-id="${esc(p.id)}" tabindex="0" aria-expanded="${ui.open===p.id}"><td class="d">${day(p.pubDate)}</td><td>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(p.title)}</a>`:esc(p.title)}<div class="meta">${esc(p.mcAuthors)}</div></td><td>${esc(p.journal)}</td><td>${esc(p.facility)}</td><td>${esc(p.type2)}</td><td>${esc(p.sjr)}</td><td>${esc(p.firstAuthor)} / ${esc(p.seniorAuthor)}</td><td><span class="pill ${esc(p.status)}">${esc(STATUS[p.status]||p.status)}</span></td></tr>${ui.open===p.id?detail(p):''}`}).join(''):'<tr><td colspan="8"><div class="empty">No entries match these filters.</div></td></tr>'}
 function renderExcluded(){const rows=[...D.excluded].sort((a,b)=>String(b.month).localeCompare(String(a.month)));
-  $('#exBody').innerHTML=rows.length?rows.map(e=>{const u=url(e.link);return `<tr><td>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(e.title)}</a>`:esc(e.title)}<div class="meta">${esc(monthName(e.month))} search</div></td><td>${esc(e.reason)}</td><td>${esc(e.mcAuthors)}<div class="meta">${esc(e.facility)}</div></td><td>${esc(e.source)}<div class="meta">${esc(e.outputType)}</div></td><td class="d">${esc(e.onlineDate)}</td></tr>`}).join(''):'<tr><td colspan="5"><div class="empty">Nothing here.</div></td></tr>'}
+  $('#exBody').innerHTML=rows.length?rows.map(e=>{const u=url(e.link);return `<tr><td>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(e.title)}</a>`:esc(e.title)}<div class="meta">${esc(monthName(e.month))} search</div></td><td>${esc(e.reason)}</td><td>${esc(e.mcAuthors)}<div class="meta">${esc(e.facility)}</div></td><td>${esc(e.source)}<div class="meta">${esc(e.outputType)}</div></td><td class="d">${day(e.onlineDate)}</td></tr>`}).join(''):'<tr><td colspan="5"><div class="empty">Nothing here.</div></td></tr>'}
 function renderMethod(){const m=D.method||{};const list=(t,a)=>a&&a.length?`<h3 style="margin:22px 0 8px">${esc(t)}</h3><ul class="rules">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
   $('#method').innerHTML=`<h2 style="font-size:26px">How the register works</h2><p>Every month the system searches PubMed, Europe PMC, Crossref and OpenAlex for papers with a Mediclinic Middle East author. Every week it searches the last three months again for anything indexed late. An independent reviewer checks each new or changed entry against its source, and every night the system re-checks older entries and improves its own rules.</p><p><b>Scope.</b> ${esc(m.scope)}</p><p><b>Which month a paper counts in.</b> ${esc(m.countingRule)}</p>`+list('How each column is filled',(m.columnRules||[]).map(c=>c.column+': '+c.rule))+list('What is not counted',m.exclusions)+`<p class="meta">Rules version ${esc(m.version)}, updated ${dubai(m.updatedAt)}.</p>`;
-  $('#runs').innerHTML=D.runs.length?D.runs.slice(0,25).map(r=>`<div class="card"><span class="meta">${dubai(r.startedAt)}</span><h3 style="margin:4px 0;font-size:15px;font-weight:600">${esc(({monthly:'Monthly search',weekly:'Weekly recheck',reviewer:'Reviewer',nightly:'Nightly audit',setup:'Setup'})[r.kind]||r.kind)}: ${esc(r.status==='ok'?'done':r.status)}</h3><div class="note">${esc(r.summary)}</div></div>`).join(''):'<div class="empty">No checks yet.</div>'}
+  $('#runs').innerHTML=D.runs.length?D.runs.slice(0,25).map(r=>`<div class="card"><span class="meta">${dubai(r.startedAt)}</span><h3 style="margin:4px 0;font-size:15px;font-weight:600">${esc(({monthly:'Monthly search',weekly:'Weekly recheck',reviewer:'Reviewer',nightly:'Nightly audit',setup:'Setup'})[r.kind]||r.kind)}: ${esc((RUNST[r.status]||r.status).toLowerCase())}</h3><div class="note">${esc(r.summary)}</div></div>`).join(''):'<div class="empty">No checks yet.</div>'}
 function renderAll(){renderTop();renderFilters();renderRegister();renderExcluded();renderMethod()}
 
 function route(){const h=(location.hash||'#register').slice(1);const t=['register','excluded','method'].includes(h)?h:'register';document.querySelectorAll('section.view').forEach(s=>s.hidden=s.id!=='v-'+t);document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+t?'page':'false'))}

@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-11-27T19:35:00Z",
- "generatedBy": "Platform setup",
+ "generatedAt": "2026-11-28T03:20:00Z",
+ "generatedBy": "Manual refresh",
  "pubs": [
   {
    "id": "10-3389-fdgth-2026-1939100",
@@ -695,8 +695,8 @@
   }
  ],
  "method": {
-  "version": 2,
-  "updatedAt": "2026-11-27T19:00:00Z",
+  "version": 3,
+  "updatedAt": "2026-11-27T19:28:04Z",
   "scope": "Journal articles with at least one author affiliated with Mediclinic Middle East or any of its UAE hospitals, clinics, laboratories or corporate office (City, Parkview, Welcare, Dubai Mall, Airport Road, Al Noor, Al Ain, Al Jowhara and the rest of the UAE network). Not counted: Mediclinic hospitals outside the UAE (South Africa, Namibia, Hirslanden in Switzerland) and unrelated organisations with similar names.",
   "countingRule": "A paper counts in the month it first appeared online (the epub, 'Published' or 'First online' date), in Dubai time. The issue date is used only when no online date can be found anywhere, and the entry says so. Index dates (PubMed entry date, Crossref deposit) never decide the month.",
   "columnRules": [
@@ -813,17 +813,31 @@
  },
  "schedules": {
   "monthly": "5th of each month, 9:41 pm: finds the previous month's papers",
-  "weekly": "Sundays, 9:47 pm: searches the last three months again",
-  "reviewer": "Runs after every addition or change",
-  "nightly": "Every night, 11:23 pm: re-checks entries and improves the rules"
+  "weekly": "Sundays, 9:41 pm: searches the last three months again",
+  "nightly": "Every evening, 9:41 pm: your reports, audit, rulebook improvements",
+  "reviewer": "Right after every addition or change, as an independent check"
  },
  "runs": [
   {
+   "kind": "reviewer",
+   "status": "failed",
+   "startedAt": "2026-11-27T19:30:00Z",
+   "finishedAt": "2026-11-27T19:31:00Z",
+   "summary": "Second reviewer attempt this evening also failed: the GitHub fetcher is still unreachable, so the 12 October entries were not checked. Nothing was changed."
+  },
+  {
+   "kind": "reviewer",
+   "status": "failed",
+   "startedAt": "2026-11-27T19:29:00Z",
+   "finishedAt": "2026-11-27T19:30:00Z",
+   "summary": "Review not done: the GitHub fetcher could not be reached from this session, so none of the 12 October entries could be checked against its sources. Nothing was changed."
+  },
+  {
    "kind": "nightly",
-   "status": "running",
+   "status": "ok",
    "startedAt": "2026-11-27T19:24:00Z",
-   "finishedAt": null,
-   "summary": "Started"
+   "finishedAt": "2026-11-27T19:29:00Z",
+   "summary": "Register consistent; no reports to handle; 1 rulebook fix applied (v3); reviewer started for the 12 October entries."
   },
   {
    "kind": "setup",
