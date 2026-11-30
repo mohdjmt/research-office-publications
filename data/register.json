@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-11-29T10:38:00Z",
- "generatedBy": "reviewer run",
+ "generatedAt": "2026-11-30T17:49:00Z",
+ "generatedBy": "nightly run",
  "pubs": [
   {
    "id": "10-3389-fdgth-2026-1939100",
@@ -39,7 +39,7 @@
    "addedBy": "Manual verification (16 Nov)",
    "reviewedAt": "2026-11-29T10:36:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-11-29T10:36:00Z"
+   "lastCheckedAt": "2026-11-29T18:05:00Z"
   },
   {
    "id": "10-3389-fped-2026-1980275",
@@ -78,7 +78,7 @@
    "addedBy": "Manual verification (16 Nov)",
    "reviewedAt": "2026-11-29T10:36:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-11-29T10:36:00Z"
+   "lastCheckedAt": "2026-11-29T18:05:00Z"
   },
   {
    "id": "10-14740-cr2300",
@@ -117,7 +117,7 @@
    "addedBy": "Manual verification (16 Nov)",
    "reviewedAt": "2026-11-29T10:36:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-11-29T10:36:00Z"
+   "lastCheckedAt": "2026-11-29T18:05:00Z"
   },
   {
    "id": "10-3390-diagnostics16213469",
@@ -156,7 +156,7 @@
    "addedBy": "Manual verification (16 Nov)",
    "reviewedAt": "2026-11-29T10:36:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-11-29T10:36:00Z"
+   "lastCheckedAt": "2026-11-29T18:05:00Z"
   },
   {
    "id": "10-1002-pul2-70434",
@@ -195,7 +195,7 @@
    "addedBy": "Manual verification (16 Nov)",
    "reviewedAt": "2026-11-29T10:36:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-11-29T10:36:00Z"
+   "lastCheckedAt": "2026-11-29T18:05:00Z"
   },
   {
    "id": "10-1186-s12887-026-07407-z",
@@ -234,7 +234,7 @@
    "addedBy": "Manual verification (16 Nov)",
    "reviewedAt": "2026-11-29T10:36:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-11-29T10:36:00Z"
+   "lastCheckedAt": "2026-11-29T18:05:00Z"
   },
   {
    "id": "10-7759-cureus-118075",
@@ -273,7 +273,7 @@
    "addedBy": "Manual verification (16 Nov)",
    "reviewedAt": "2026-11-29T10:36:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-11-29T10:36:00Z"
+   "lastCheckedAt": "2026-11-29T18:05:00Z"
   },
   {
    "id": "10-1186-s13756-026-01830-8",
@@ -312,7 +312,7 @@
    "addedBy": "Manual verification (16 Nov)",
    "reviewedAt": "2026-11-29T10:36:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-11-29T10:36:00Z"
+   "lastCheckedAt": "2026-11-29T18:05:00Z"
   },
   {
    "id": "10-1017-s0950268826101964",
@@ -351,7 +351,7 @@
    "addedBy": "Manual verification (16 Nov)",
    "reviewedAt": "2026-11-29T10:36:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-11-29T10:36:00Z"
+   "lastCheckedAt": "2026-11-29T18:05:00Z"
   },
   {
    "id": "10-1155-ijod-9110425",
@@ -390,7 +390,7 @@
    "addedBy": "Manual verification (16 Nov)",
    "reviewedAt": "2026-11-29T10:36:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-11-29T10:36:00Z"
+   "lastCheckedAt": "2026-11-29T18:05:00Z"
   },
   {
    "id": "10-2196-82843",
@@ -429,7 +429,7 @@
    "addedBy": "Manual verification (16 Nov)",
    "reviewedAt": "2026-11-29T10:36:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-11-29T10:36:00Z"
+   "lastCheckedAt": "2026-11-29T18:05:00Z"
   },
   {
    "id": "10-7759-cureus-117412",
@@ -468,7 +468,7 @@
    "addedBy": "Manual verification (16 Nov)",
    "reviewedAt": "2026-11-29T10:36:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-11-29T10:36:00Z"
+   "lastCheckedAt": "2026-11-29T18:05:00Z"
   }
  ],
  "excluded": [
@@ -692,11 +692,102 @@
    "onlineDate": "2026-12-09",
    "link": "https://doi.org/10.5409/wjcp.119970",
    "countsIn": "2026-12"
+  },
+  {
+   "id": "10-1186-s12909-026-10275-x",
+   "month": "2026-10",
+   "title": "Investigating graduates' perception of overall goal attainment of a resilience-focused medical program offered in the United Arab Emirates: a quantitative cross-sectional study, 2025",
+   "reason": "August paper: first online 29 Aug 2026, before the register's start (October 2026). Found by the October searches only because it was indexed later.",
+   "mcAuthors": "Leon Du Preez",
+   "facility": "Mediclinic Middle East, Dubai (hospital not named in paper)",
+   "source": "BMC Medical Education. 2026;26(1):1949",
+   "outputType": "Journal article",
+   "onlineDate": "2026-08-29",
+   "link": "https://doi.org/10.1186/s12909-026-10275-x",
+   "countsIn": "2026-08"
+  },
+  {
+   "id": "10-2147-ott-s619488",
+   "month": "2026-10",
+   "title": "ctDNA in the Management of Resectable & Advanced Colorectal Cancer: Current Status and Future Directions",
+   "reason": "September paper: first online 15 Sep 2026, before the register's start (October 2026). Found by the October searches only because it was indexed later.",
+   "mcAuthors": "Saeed Rafii",
+   "facility": "Mediclinic City Hospital",
+   "source": "OncoTargets and Therapy. 2026;19:1-20",
+   "outputType": "Journal article (review)",
+   "onlineDate": "2026-09-15",
+   "link": "https://doi.org/10.2147/ott.s619488",
+   "countsIn": "2026-09"
+  },
+  {
+   "id": "10-1186-s12885-026-16853-y",
+   "month": "2026-10",
+   "title": "Urine-based microsatellite loss of heterozygosity as a pre-cytological biomarker for cervical cancer: two sequential pilot studies from Sudan",
+   "reason": "September paper: first online 2 Sep 2026, before the register's start (October 2026). Found by the October searches only because it was indexed later.",
+   "mcAuthors": "Mohammed H Elhoweris",
+   "facility": "Mediclinic City Hospital",
+   "source": "BMC Cancer. 2026;26(1):1535",
+   "outputType": "Journal article",
+   "onlineDate": "2026-09-02",
+   "link": "https://doi.org/10.1186/s12885-026-16853-y",
+   "countsIn": "2026-09"
+  },
+  {
+   "id": "10-3390-children13091195",
+   "month": "2026-10",
+   "title": "Female-Inclusive Selective Versus Universal Neonatal Hip Ultrasonography Screening for Developmental Dysplasia of the Hip",
+   "reason": "September paper: first online 4 Sep 2026, before the register's start (October 2026). Found by the October searches only because it was indexed later.",
+   "mcAuthors": "Nina Đorđević; Sridhar Kalyanasundaram",
+   "facility": "Mediclinic Al Jowhara Hospital",
+   "source": "Children (Basel). 2026;13(9):1195",
+   "outputType": "Journal article",
+   "onlineDate": "2026-09-04",
+   "link": "https://doi.org/10.3390/children13091195",
+   "countsIn": "2026-09"
+  },
+  {
+   "id": "10-3389-fimmu-2026-1933805",
+   "month": "2026-10",
+   "title": "Consensus recommendations for the diagnosis and management of hemophagocytic lymphohistiocytosis in the Gulf Cooperation Council: a modified Delphi approach",
+   "reason": "September paper: first online 14 Sep 2026, before the register's start (October 2026). Found by the October searches only because it was indexed later.",
+   "mcAuthors": "Mahmoud Marashi",
+   "facility": "Mediclinic City Hospital",
+   "source": "Frontiers in Immunology. 2026;17:1933805",
+   "outputType": "Journal article (consensus statement)",
+   "onlineDate": "2026-09-14",
+   "link": "https://doi.org/10.3389/fimmu.2026.1933805",
+   "countsIn": "2026-09"
+  },
+  {
+   "id": "10-1016-j-hrtlng-2026-102951",
+   "month": "2026-10",
+   "title": "Global practice patterns, determinants, and perceived impact of humidification during non-invasive ventilation in hospitalized adults: A cross-sectional survey from 70 countries",
+   "reason": "September paper: first online 21 Sep 2026, before the register's start (October 2026). Also, the author's printed affiliation is UAE University; Mediclinic appears only in his email address.",
+   "mcAuthors": "Ashraf Alzaabi (Mediclinic email address only)",
+   "facility": "None printed (affiliation: United Arab Emirates University, Al Ain)",
+   "source": "Heart & Lung. 2026;80:102951",
+   "outputType": "Journal article",
+   "onlineDate": "2026-09-21",
+   "link": "https://doi.org/10.1016/j.hrtlng.2026.102951",
+   "countsIn": "2026-09"
+  },
+  {
+   "id": "10-1155-ijbc-3477817",
+   "month": "2026-10",
+   "title": "Treatment Patterns and Clinical Outcomes Among Patients Receiving Palbociclib Combinations for Hormone Receptor-Positive (HR+)/Human Epidermal Growth Factor Receptor 2-Negative (HER2-) Advanced/Metastatic Breast Cancer in the Arabian Gulf Region: A Retrospective Study (TREASURE Study)",
+   "reason": "September paper: first online 22 Sep 2026, before the register's start (October 2026). Found by the October searches only because it was indexed later.",
+   "mcAuthors": "Shaheenah Dawood",
+   "facility": "Mediclinic Middle East, Dubai (hospital not named in paper; printed as 'Mediclinic Hospital, Dubai')",
+   "source": "International Journal of Breast Cancer. 2026;2026(1):3477817",
+   "outputType": "Journal article",
+   "onlineDate": "2026-09-22",
+   "link": "https://doi.org/10.1155/ijbc/3477817",
+   "countsIn": "2026-09"
   }
  ],
  "method": {
-  "version": 3,
-  "updatedAt": "2026-11-27T19:28:04Z",
+  "version": 4,
+  "updatedAt": "2026-11-30T17:45:00Z",
   "scope": "Journal articles with at least one author affiliated with Mediclinic Middle East or any of its UAE hospitals, clinics, laboratories or corporate office (City, Parkview, Welcare, Dubai Mall, Airport Road, Al Noor, Al Ain, Al Jowhara and the rest of the UAE network). Not counted: Mediclinic hospitals outside the UAE (South Africa, Namibia, Hirslanden in Switzerland) and unrelated organisations with similar names.",
   "countingRule": "A paper counts in the month it first appeared online (the epub, 'Published' or 'First online' date), in Dubai time. The issue date is used only when no online date can be found anywhere, and the entry says so. Index dates (PubMed entry date, Crossref deposit) never decide the month.",
   "columnRules": [
@@ -818,6 +909,27 @@
   "reviewer": "Right after every addition or change, as an independent check"
  },
  "runs": [
+  {
+   "kind": "nightly",
+   "status": "ok",
+   "startedAt": "2026-11-30T17:42:00Z",
+   "finishedAt": "2026-11-30T17:48:00Z",
+   "summary": "Register consistent; rulebook updated to v4 (2 fixes from the October review); 1 question for Mohamad on email-only Mediclinic links."
+  },
+  {
+   "kind": "nightly",
+   "status": "partial",
+   "startedAt": "2026-11-29T18:08:00Z",
+   "finishedAt": "2026-11-29T18:20:00Z",
+   "summary": "Register consistent and fully reviewed; the planned rulebook update (v4) was not saved and is retried the next evening."
+  },
+  {
+   "kind": "weekly",
+   "status": "ok",
+   "startedAt": "2026-11-29T17:42:00Z",
+   "finishedAt": "2026-11-29T18:07:00Z",
+   "summary": "October rechecked: no missed papers; all 12 entries unchanged; 7 August/September papers added to Not counted."
+  },
   {
    "kind": "reviewer",
    "status": "ok",
