@@ -905,7 +905,7 @@
  "schedules": {
   "monthly": "5th of each month, 9:41 pm: finds the previous month's papers",
   "weekly": "Sundays, 9:41 pm: searches the last three months again",
-  "nightly": "Every evening, 9:41 pm: your reports, audit, rulebook improvements",
+  "nightly": "Sundays, after the weekly recheck: your reports, audit, rulebook improvements",
   "reviewer": "Right after every addition or change, as an independent check"
  },
  "runs": [
