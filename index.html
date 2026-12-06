@@ -106,6 +106,7 @@ footer .wrap{padding-top:26px;padding-bottom:calc(30px + env(safe-area-inset-bot
 footer b{color:#fff;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:12.5px}
 footer a{color:var(--sky)}
 .scroll{overflow-x:auto}
+.execbox{border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin-top:20px;background:linear-gradient(180deg,#fff,var(--ice2))}.execbox h2{font-size:20px;margin:0 0 6px}.exec{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}.exec li::marker{color:var(--blue)}.exec b{color:var(--navy);font-weight:600}
 @media(max-width:900px){.over,.grid2{grid-template-columns:minmax(0,1fr)}
 .tablebox{border:0;border-radius:0;overflow:visible}
 .stack thead{display:none}.stack tr{display:grid;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;background:#fff}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;background:none!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--navy);font-weight:600;font-size:13px}.stack td:empty{display:none}.stack tr.detail{background:var(--ice2)}.stack tr.detail td{padding:6px 0}.stack tr.detail td::before{display:none}.stack tr.row[aria-expanded=true]{border-color:var(--navy);border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:0}}
@@ -134,6 +135,9 @@ footer a{color:var(--sky)}
     <div class="fig1"><div class="fig-n" id="f3">–</div><div class="fig-l">Still being checked</div></div>
     <div class="fig1"><div class="fig-n" id="f4">–</div><div class="fig-l">Papers in the register</div></div>
   </div>
+
+
+  <section class="execbox" aria-labelledby="execH"><h2 id="execH">Executive summary</h2><div id="exec"></div></section>
 
   <div class="over">
     <div class="panel">
@@ -189,6 +193,31 @@ footer a{color:var(--sky)}
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const url=v=>/^https:\/\//.test(String(v||''))?String(v):'';
+function execSummary(pubs,excluded,month,schedules){
+  const mn=m=>{if(!m)return'';const[y,mm]=m.split('-');return new Date(+y,+mm-1,1).toLocaleString('en-GB',{month:'long',year:'numeric'})};
+  const all=[...new Set(pubs.map(p=>p.month).filter(Boolean))].sort();
+  if(!month)month=all[all.length-1];
+  const inM=pubs.filter(p=>p.month===month);if(!inM.length)return '<p class="note">No papers for this month yet.</p>';
+  const prevM=all[all.indexOf(month)-1],prev=prevM?pubs.filter(p=>p.month===prevM).length:null;
+  const n=inM.length,c=f=>inM.filter(f).length,pct=k=>Math.round(k/n*100)+'%';
+  const q=k=>c(p=>String(p.sjr||'').startsWith(k));
+  const hos={};inM.forEach(p=>{const f=String(p.facility||'');const hs=['City Hospital','Airport Road','Parkview','Welcare','Al Noor','Al Ain','Al Jowhara','Dubai Mall','Microbiology'].filter(h=>f.includes(h)||(h==='Airport Road'&&/Airport (Road )?Hospital/i.test(f)));(hs.length?hs:['hospital not named']).forEach(h=>hos[h]=(hos[h]||0)+1)});
+  const top=Object.entries(hos).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([h,k])=>`${h} ${k}`).join(', ');
+  const t2=p=>String(p.type2||'');const orig=c(p=>/Clinical|Original research/.test(t2(p))&&!/Case report/.test(t2(p))),rev=c(p=>/review|meta/i.test(t2(p))),cases=c(p=>/Case report/.test(t2(p))),cons=c(p=>/Consensus|guideline/i.test(t2(p)));
+  const ver=c(p=>p.status==='verified'),q_=c(p=>p.status==='flagged'),wait=n-ver-q_;
+  const exM=excluded.filter(e=>e.month===month).length;
+  const e=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const li=[
+    `<b>${n} papers</b> in ${e(mn(month))}${prev!==null?` (${e(mn(prevM))}: ${prev}${n>prev?', up '+(n-prev):n<prev?', down '+(prev-n):', same'})`:''}. Most from ${e(top)}.`,
+    `<b>Journal quality:</b> ${q('Q1')} in Q1 journals (${pct(q('Q1'))}), ${q('Q2')} Q2, ${q('Q3')+q('Q4')} Q3–Q4, ${c(p=>/^Not/.test(String(p.sjr||'')))} not ranked.`,
+    `<b>Mediclinic leads:</b> first author on ${c(p=>p.firstAuthor==='Y')}, senior author on ${c(p=>p.seniorAuthor==='Y')}.`,
+    `<b>Collaboration:</b> ${c(p=>p.collabIntl==='Y')} international, ${c(p=>p.collabAcademia==='Y')} with universities (${c(p=>p.collabMBRU==='Y')} with MBRU), ${c(p=>p.collabUG==='Y')} with student co-authors.`,
+    `<b>Type:</b> ${orig} original studies, ${rev} reviews, ${cons} consensus or guidelines, ${cases} case reports.`,
+    `<b>Checking:</b> ${ver} verified by the reviewer${wait?`, ${wait} waiting for review`:''}${q_?`, ${q_} with an open query`:''}. ${exM} more found by this month's searches but not counted (see Not counted).`
+  ];
+  return '<ul class="exec">'+li.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+}
+
 const FIELDS=[['title','Name of the article'],['link','Link of the article'],['mcAuthors','Name of author(s) affiliated with Mediclinic'],['journal','Name of the journal'],['facility','Mediclinic Facility'],['type1','Publication type 1'],['type2','Publication type 2'],['sjr','SJR (SCImago Journal Rank)'],['firstAuthor','MCME First Author? (Y/N)'],['seniorAuthor','MCME Senior Author? (Y/N)'],['collabUG','Collaboration - UnderGraduate? (Y/N)'],['collabAcademia','Collaboration - Academia? (Y/N)'],['collabMBRU','Collaboration - Mohamed Bin Rashid University? (Y/N)'],['collabIntl','Collaboration - International? (Y/N)'],['reportingGroup','Reporting group'],['pubDate','Publication date'],['citation','Full citation'],['pmid','PMID'],['pmcid','PMCID'],['openAccess','Open access'],['design','Study design (as stated in the paper)'],['summary','What the study did'],['affiliation','Mediclinic affiliation as printed'],['position','Author position'],['mcAuthorCount','Number of Mediclinic authors'],['countries','Countries of the authors'],['basis','Basis for the Y/N answers'],['status','Review status'],['reviewNote','Reviewer note'],['reviewedAt','Last reviewed'],['lastCheckedAt','Last checked against source']];
 const STATUS={verified:'Checked',pending_review:'Being checked',flagged:'Query open'};
 const HOSP=[['City Hospital','Mediclinic City Hospital'],['Airport Road','Mediclinic Airport Road Hospital'],['Parkview','Mediclinic Parkview Hospital'],['Welcare','Mediclinic Welcare Hospital'],['Al Noor','Mediclinic Al Noor Hospital'],['Al Ain','Mediclinic Al Ain Hospital'],['Al Jowhara','Mediclinic Al Jowhara Hospital'],['Dubai Mall','Mediclinic Dubai Mall'],['Microbiology','Mediclinic Central Microbiology Laboratory']];
@@ -229,11 +258,12 @@ function renderExcluded(){const rows=[...D.excluded].sort((a,b)=>String(b.month)
 function renderMethod(){const m=D.method||{};const list=(t,a)=>a&&a.length?`<h3 style="margin:22px 0 8px">${esc(t)}</h3><ul class="rules">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
   $('#method').innerHTML=`<h2 style="font-size:26px">How the register works</h2><p>Every month the system searches PubMed, Europe PMC, Crossref and OpenAlex for papers with a Mediclinic Middle East author. Every Sunday it searches the last three months again for anything indexed late, re-checks the entries and improves its own rules. An independent reviewer checks each new or changed entry against its source.</p><p><b>Scope.</b> ${esc(m.scope)}</p><p><b>Which month a paper counts in.</b> ${esc(m.countingRule)}</p>`+list('How each column is filled',(m.columnRules||[]).map(c=>c.column+': '+c.rule))+list('What is not counted',m.exclusions)+`<p class="meta">Rules version ${esc(m.version)}, updated ${dubai(m.updatedAt)}.</p>`;
   $('#runs').innerHTML=D.runs.length?D.runs.slice(0,25).map(r=>`<div class="card"><span class="meta">${dubai(r.startedAt)}</span><h3 style="margin:4px 0;font-size:15px;font-weight:600">${esc(({monthly:'Monthly search',weekly:'Weekly recheck',reviewer:'Reviewer',nightly:'Weekly audit',setup:'Setup'})[r.kind]||r.kind)}: ${esc((RUNST[r.status]||r.status).toLowerCase())}</h3><div class="note">${esc(r.summary)}</div></div>`).join(''):'<div class="empty">No checks yet.</div>'}
-function renderAll(){renderTop();renderFilters();renderRegister();renderExcluded();renderMethod()}
+function renderExec(){$('#exec').innerHTML=execSummary(D.pubs,D.excluded,ui.month,D.schedules)}
+function renderAll(){renderExec();renderTop();renderFilters();renderRegister();renderExcluded();renderMethod()}
 
 function route(){const h=(location.hash||'#register').slice(1);const t=['register','excluded','method'].includes(h)?h:'register';document.querySelectorAll('section.view').forEach(s=>s.hidden=s.id!=='v-'+t);document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+t?'page':'false'))}
 addEventListener('hashchange',route);route();
-$('#fMonth').addEventListener('change',e=>{ui.month=e.target.value;renderTop();renderRegister()});
+$('#fMonth').addEventListener('change',e=>{ui.month=e.target.value;renderExec();renderTop();renderRegister()});
 $('#fFac').addEventListener('change',e=>{ui.fac=e.target.value;renderRegister()});
 $('#fStatus').addEventListener('change',e=>{ui.status=e.target.value;renderRegister()});
 $('#fQ').addEventListener('input',e=>{ui.q=e.target.value;renderRegister()});
