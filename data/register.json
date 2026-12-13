@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T05:05:00Z",
+ "generatedAt": "2026-12-13T19:08:00Z",
  "generatedBy": "reviewer run",
  "pubs": [
   {
@@ -39,7 +39,7 @@
    "addedBy": "Manual verification (16 Nov)",
    "reviewedAt": "2026-11-29T10:36:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-12-06T20:30:00Z"
+   "lastCheckedAt": "2026-12-13T18:40:00Z"
   },
   {
    "id": "10-3389-fped-2026-1980275",
@@ -78,7 +78,7 @@
    "addedBy": "Manual verification (16 Nov)",
    "reviewedAt": "2026-11-29T10:36:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-12-06T20:30:00Z"
+   "lastCheckedAt": "2026-12-13T18:40:00Z"
   },
   {
    "id": "10-14740-cr2300",
@@ -117,7 +117,7 @@
    "addedBy": "Manual verification (16 Nov)",
    "reviewedAt": "2026-11-29T10:36:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-12-06T20:30:00Z"
+   "lastCheckedAt": "2026-12-13T18:40:00Z"
   },
   {
    "id": "10-3390-diagnostics16213469",
@@ -156,7 +156,7 @@
    "addedBy": "Manual verification (16 Nov)",
    "reviewedAt": "2026-11-29T10:36:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-12-06T20:30:00Z"
+   "lastCheckedAt": "2026-12-13T18:40:00Z"
   },
   {
    "id": "10-1002-pul2-70434",
@@ -195,7 +195,7 @@
    "addedBy": "Manual verification (16 Nov)",
    "reviewedAt": "2026-11-29T10:36:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-12-06T20:30:00Z"
+   "lastCheckedAt": "2026-12-13T18:40:00Z"
   },
   {
    "id": "10-1186-s12887-026-07407-z",
@@ -234,7 +234,7 @@
    "addedBy": "Manual verification (16 Nov)",
    "reviewedAt": "2026-11-29T10:36:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-12-06T20:30:00Z"
+   "lastCheckedAt": "2026-12-13T18:40:00Z"
   },
   {
    "id": "10-7759-cureus-118075",
@@ -273,7 +273,7 @@
    "addedBy": "Manual verification (16 Nov)",
    "reviewedAt": "2026-11-29T10:36:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-12-06T20:30:00Z"
+   "lastCheckedAt": "2026-12-13T18:40:00Z"
   },
   {
    "id": "10-1186-s13756-026-01830-8",
@@ -312,7 +312,7 @@
    "addedBy": "Manual verification (16 Nov)",
    "reviewedAt": "2026-11-29T10:36:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-12-06T20:30:00Z"
+   "lastCheckedAt": "2026-12-13T18:40:00Z"
   },
   {
    "id": "10-1017-s0950268826101964",
@@ -351,7 +351,7 @@
    "addedBy": "Manual verification (16 Nov)",
    "reviewedAt": "2026-11-29T10:36:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-12-06T20:30:00Z"
+   "lastCheckedAt": "2026-12-13T18:40:00Z"
   },
   {
    "id": "10-1155-ijod-9110425",
@@ -390,7 +390,7 @@
    "addedBy": "Manual verification (16 Nov)",
    "reviewedAt": "2026-11-29T10:36:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-12-06T20:30:00Z"
+   "lastCheckedAt": "2026-12-13T18:40:00Z"
   },
   {
    "id": "10-2196-82843",
@@ -429,7 +429,7 @@
    "addedBy": "Manual verification (16 Nov)",
    "reviewedAt": "2026-12-07T04:50:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-12-07T04:50:00Z"
+   "lastCheckedAt": "2026-12-13T18:40:00Z"
   },
   {
    "id": "10-7759-cureus-117412",
@@ -468,7 +468,7 @@
    "addedBy": "Manual verification (16 Nov)",
    "reviewedAt": "2026-11-29T10:36:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-12-06T20:30:00Z"
+   "lastCheckedAt": "2026-12-13T18:40:00Z"
   },
   {
    "doi": "10.7759/cureus.120292",
@@ -506,7 +506,7 @@
    "addedBy": "Monthly search",
    "reviewedAt": "2026-12-07T04:50:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-12-07T04:50:00Z",
+   "lastCheckedAt": "2026-12-13T18:40:00Z",
    "id": "10-7759-cureus-120292"
   },
   {
@@ -545,7 +545,7 @@
    "addedBy": "Monthly search",
    "reviewedAt": "2026-12-07T04:50:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-12-07T04:50:00Z",
+   "lastCheckedAt": "2026-12-13T18:40:00Z",
    "id": "10-7759-cureus-120481"
   },
   {
@@ -584,7 +584,7 @@
    "addedBy": "Monthly search",
    "reviewedAt": "2026-12-07T04:50:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-12-07T04:50:00Z",
+   "lastCheckedAt": "2026-12-13T18:40:00Z",
    "id": "10-5534-wjmh-260228"
   },
   {
@@ -623,7 +623,7 @@
    "addedBy": "Monthly search",
    "reviewedAt": "2026-12-07T04:50:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-12-07T04:50:00Z",
+   "lastCheckedAt": "2026-12-13T18:40:00Z",
    "id": "10-1186-s13017-026-00746-3"
   },
   {
@@ -666,45 +666,6 @@
    "id": "10-1080-09546634-2026-2739741"
   },
   {
-   "doi": "10.52340/gs.2026.08.04(1).94",
-   "title": "BEYOND GLUCOSE CONTROL: THE IMPACT OF GLP-1 RECEPTOR AGONISTS AND CONTINUOUS GLUCOSE MONITORING ON ACUTE MEDICAL CARE",
-   "link": "https://doi.org/10.52340/gs.2026.08.04(1).94",
-   "mcAuthors": "Mark Sutton-Smith",
-   "journal": "Georgian Scientists",
-   "facility": "Mediclinic Parkview Hospital",
-   "type1": "Clinical",
-   "type2": "Narrative review",
-   "sjr": "Not ranked (Georgian Scientists is not listed in SCImago)",
-   "firstAuthor": "Y",
-   "seniorAuthor": "Y",
-   "collabUG": "N",
-   "collabAcademia": "N",
-   "collabMBRU": "N",
-   "collabIntl": "N",
-   "reportingGroup": "November 2026",
-   "month": "2026-11",
-   "pubDate": "2026-11-10",
-   "citation": "Sutton-Smith M. Georgian Sci. 2026;8(4(1)):159-160.",
-   "pmid": "Not in PubMed yet",
-   "pmcid": "Not in PMC yet",
-   "openAccess": "Y",
-   "design": "Narrative review (no participants)",
-   "summary": "Reviewed what GLP-1 receptor agonists and continuous glucose monitors mean for doctors in acute medical care.",
-   "affiliation": "Mediclinic Parkview Hospital, Mediclinic Middle East, Dubai",
-   "position": "1 of 1 (first)",
-   "mcAuthorCount": 1,
-   "countries": "UAE",
-   "basis": "Single author Mark Sutton-Smith (Mediclinic Parkview Hospital, Mediclinic Middle East, Dubai). No university affiliation. All authors UAE-based. UnderGraduate N: the paper identifies no student author (judged from the published author list and affiliations; full text not available yet).",
-   "status": "flagged",
-   "reviewNote": "Unsure this is a full journal article: 2 pages in sub-issue 8(4(1)); may be a meeting abstract.",
-   "addedAt": "2026-12-06T11:00:00Z",
-   "addedBy": "Monthly search",
-   "reviewedAt": "2026-12-07T04:50:00Z",
-   "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-12-07T04:50:00Z",
-   "id": "10-52340-gs-2026-08-04-1-94"
-  },
-  {
    "doi": "10.1186/s13756-026-01842-4",
    "title": "Antimicrobial use and appropriateness in tertiary care hospitals across Gulf Cooperation Council countries: a point-prevalence survey",
    "link": "https://doi.org/10.1186/s13756-026-01842-4",
@@ -740,7 +701,7 @@
    "addedBy": "Monthly search",
    "reviewedAt": "2026-12-07T04:50:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-12-07T04:50:00Z",
+   "lastCheckedAt": "2026-12-13T18:40:00Z",
    "id": "10-1186-s13756-026-01842-4"
   },
   {
@@ -779,7 +740,7 @@
    "addedBy": "Monthly search",
    "reviewedAt": "2026-12-07T04:50:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-12-07T04:50:00Z",
+   "lastCheckedAt": "2026-12-13T18:40:00Z",
    "id": "10-1097-icb-0000000000002011"
   },
   {
@@ -818,7 +779,7 @@
    "addedBy": "Monthly search",
    "reviewedAt": "2026-12-07T04:50:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-12-07T04:50:00Z",
+   "lastCheckedAt": "2026-12-13T18:40:00Z",
    "id": "10-1007-s00586-026-10463-9"
   },
   {
@@ -857,7 +818,7 @@
    "addedBy": "Monthly search",
    "reviewedAt": "2026-12-07T04:50:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-12-07T04:50:00Z",
+   "lastCheckedAt": "2026-12-13T18:40:00Z",
    "id": "10-1007-s13555-026-01983-9"
   },
   {
@@ -878,10 +839,10 @@
    "collabIntl": "N",
    "reportingGroup": "November 2026",
    "month": "2026-11",
-   "pubDate": "2026-11-23",
-   "citation": "Kanth SH, Shafi A, Younis MU, D’souza S, Riachi L, Gerjy R. Int J Surg Case Rep. 2026. Online 23 Nov 2026; no volume or article number assigned yet.",
-   "pmid": "Not in PubMed yet",
-   "pmcid": "Not in PMC yet",
+   "pubDate": "2026-11-24",
+   "citation": "Kanth SH, Shafi A, Younis MU, D'souza S, Riachi L, Gerjy R. Int J Surg Case Rep. 2026;138(12):5525-5529. Online 24 Nov 2026; issue dated December 2026.",
+   "pmid": "43157610",
+   "pmcid": "PMC13847132",
    "openAccess": "Y",
    "design": "Case report (1 patient)",
    "summary": "Described robotic repair of a recurrent prolapse of a sigmoid-colon neovagina in a woman with MRKH syndrome type 2.",
@@ -889,14 +850,14 @@
    "position": "1 of 6 (first); 3 of 6; 5 of 6; 6 of 6 (last)",
    "mcAuthorCount": 4,
    "countries": "UAE",
-   "basis": "First author Sindhu Hari Kanth (Gynecology Department, Mediclinic City Hospital, Dubai, United Arab Emirates); last author Roger Gerjy (General Surgery, Mediclinic City Hospital, Dubai, United Arab Emirates). University affiliations: Mohammed Bin Rashid University of Medicine and Health Sciences. MBRU: listed. All authors UAE-based. UnderGraduate N: the paper identifies no student author (judged from the published author list and affiliations; full text not available yet).",
+   "basis": "First author Sindhu Hari Kanth (Gynecology Department, Mediclinic City Hospital, Dubai, United Arab Emirates); last author Roger Gerjy (General Surgery, Mediclinic City Hospital, Dubai, United Arab Emirates). University affiliations: Mohammed Bin Rashid University of Medicine and Health Sciences. MBRU: listed. All authors UAE-based. UnderGraduate N: the paper identifies no student author (checked in the PMC full text PMC13847132: no student affiliation or student email, Acknowledgements 'Not applicable').",
    "status": "verified",
    "reviewNote": "",
    "addedAt": "2026-12-06T11:00:00Z",
    "addedBy": "Monthly search",
-   "reviewedAt": "2026-12-07T04:50:00Z",
+   "reviewedAt": "2026-12-13T19:05:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-12-07T04:50:00Z",
+   "lastCheckedAt": "2026-12-13T19:05:00Z",
    "id": "10-1097-rc9-0000000000001177"
   },
   {
@@ -935,7 +896,7 @@
    "addedBy": "Monthly search",
    "reviewedAt": "2026-12-07T04:50:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-12-07T04:50:00Z",
+   "lastCheckedAt": "2026-12-13T18:40:00Z",
    "id": "10-1007-s11701-026-04219-2"
   },
   {
@@ -974,7 +935,7 @@
    "addedBy": "Monthly search",
    "reviewedAt": "2026-12-07T04:50:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-12-07T04:50:00Z",
+   "lastCheckedAt": "2026-12-13T18:40:00Z",
    "id": "10-1016-j-annonc-2026-11-003"
   },
   {
@@ -1013,7 +974,7 @@
    "addedBy": "Monthly search",
    "reviewedAt": "2026-12-07T04:50:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-12-07T04:50:00Z",
+   "lastCheckedAt": "2026-12-13T18:40:00Z",
    "id": "10-1186-s12982-026-02610-w"
   },
   {
@@ -1052,7 +1013,7 @@
    "addedBy": "Monthly search",
    "reviewedAt": "2026-12-07T04:50:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-12-07T04:50:00Z",
+   "lastCheckedAt": "2026-12-13T18:40:00Z",
    "id": "10-3390-curroncol33120737"
   },
   {
@@ -1091,7 +1052,7 @@
    "addedBy": "Monthly search",
    "reviewedAt": "2026-12-07T04:50:00Z",
    "reviewedBy": "Reviewer",
-   "lastCheckedAt": "2026-12-07T04:50:00Z",
+   "lastCheckedAt": "2026-12-13T18:40:00Z",
    "id": "10-1002-jpn3-70705"
   }
  ],
@@ -1537,11 +1498,37 @@
    "onlineDate": "2026-09-07",
    "link": "https://doi.org/10.1007/s10067-026-08276-8",
    "countsIn": "2026-09"
+  },
+  {
+   "id": "10-52340-gs-2026-08-04-1-94",
+   "month": "2026-11",
+   "title": "BEYOND GLUCOSE CONTROL: THE IMPACT OF GLP-1 RECEPTOR AGONISTS AND CONTINUOUS GLUCOSE MONITORING ON ACUTE MEDICAL CARE",
+   "reason": "Conference abstract: a 2-page structured abstract only (no body, no references) in the sub-issue Georgian Scientists Vol 8 No 4(1), with an EMICMI International Conference logo on the PDF. Excluded under the rule on conference abstracts, meeting supplements and poster abstracts.",
+   "mcAuthors": "Mark Sutton-Smith",
+   "facility": "Mediclinic Parkview Hospital",
+   "source": "Georgian Scientists 2026;8(4(1)):159-160 (publisher article page, PDF and Vol 8 No 4 issue page)",
+   "outputType": "Conference abstract",
+   "onlineDate": "2026-11-10",
+   "link": "https://doi.org/10.52340/gs.2026.08.04(1).94",
+   "countsIn": ""
+  },
+  {
+   "id": "10-1016-j-eprac-2026-09-107",
+   "month": "2026-11",
+   "title": "#2491411 Hashimoto’s Thyroiditis in School Girls in the United Arab Emirates",
+   "reason": "Not a journal article: a meeting abstract (AACE abstract #2491411) printed in the Endocrine Practice supplement.",
+   "mcAuthors": "Abdelazim Mabrouk",
+   "facility": "Mediclinic Almadar Al Ain",
+   "source": "Endocrine Practice. 2026;32(11):S43-S44",
+   "outputType": "Conference abstract",
+   "onlineDate": "2026-11-25",
+   "link": "https://doi.org/10.1016/j.eprac.2026.09.107",
+   "countsIn": ""
   }
  ],
  "method": {
-  "version": 4,
-  "updatedAt": "2026-11-30T17:45:00Z",
+  "version": 5,
+  "updatedAt": "2026-12-13T18:45:00Z",
   "scope": "Journal articles with at least one author affiliated with Mediclinic Middle East or any of its UAE hospitals, clinics, laboratories or corporate office (City, Parkview, Welcare, Dubai Mall, Airport Road, Al Noor, Al Ain, Al Jowhara and the rest of the UAE network). Not counted: Mediclinic hospitals outside the UAE (South Africa, Namibia, Hirslanden in Switzerland) and unrelated organisations with similar names.",
   "countingRule": "A paper counts in the month it first appeared online (the epub, 'Published' or 'First online' date), in Dubai time. The issue date is used only when no online date can be found anywhere, and the entry says so. Index dates (PubMed entry date, Crossref deposit) never decide the month.",
   "columnRules": [
@@ -1663,6 +1650,27 @@
   "reviewer": "Right after every addition or change, as an independent check"
  },
  "runs": [
+  {
+   "kind": "reviewer",
+   "status": "ok",
+   "startedAt": "2026-12-13T18:48:00Z",
+   "finishedAt": "2026-12-13T19:06:00Z",
+   "summary": "2 entries reviewed: the MRKH case report corrected and verified with its new PubMed record; the Georgian Scientists item removed as a conference abstract."
+  },
+  {
+   "kind": "nightly",
+   "status": "ok",
+   "startedAt": "2026-12-13T18:41:00Z",
+   "finishedAt": "2026-12-13T18:47:00Z",
+   "summary": "Weekly audit: register consistent; rulebook v5 (5 pitfalls from the November review); 1 new question for Mohamad (plain language summaries)."
+  },
+  {
+   "kind": "weekly",
+   "status": "ok",
+   "startedAt": "2026-12-13T17:42:00Z",
+   "finishedAt": "2026-12-13T18:41:00Z",
+   "summary": "October and November rechecked: no missed papers; 1 meeting abstract added to Not counted; 1 entry updated with its new PubMed record."
+  },
   {
    "kind": "reviewer",
    "status": "ok",
